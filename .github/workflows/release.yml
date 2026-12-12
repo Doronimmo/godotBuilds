@@ -19,9 +19,9 @@ env:
     vulkan=no
     module_mobile_vr_enabled=no
     module_webxr_enabled=no
-  #safe to assume no one will miss vr/vulkan modules on PM ;]
+    #safe to assume no one will miss vr/vulkan modules on PM ;]
     accesskit=no
-  #i think it could also be enabled but not doin that rn
+    #i think it could also be enabled but not doin that rn
 
 permissions:
   contents: write
