@@ -20,13 +20,13 @@ RUN if [ "$ARCH" = "aarch64" ]; then \
         && rm -f /opt/python3.11/pyvenv.cfg \
         && PYTHONHOME=/opt/python3.11 /opt/python3.11/bin/python3 -m ensurepip --upgrade \
         && PYTHONHOME=/opt/python3.11 /opt/python3.11/bin/python3 -m pip install --upgrade pip \
-        && (PYTHONHOME=/opt/python3.11 /opt/python3.11/bin/python3 -m pip install --break-system-packages scons \
-            || PYTHONHOME=/opt/python3.11 /opt/python3.11/bin/python3 -m pip install scons); \
+        && (PYTHONHOME=/opt/python3.11 /opt/python3.11/bin/python3 -m pip install --break-system-packages scons zstandard \
+            || PYTHONHOME=/opt/python3.11 /opt/python3.11/bin/python3 -m pip install scons zstandard); \
     else \
         add-apt-repository ppa:deadsnakes/ppa -y \
         && apt-get update && apt-get install -y python3.11 python3.11-venv python3.11-distutils && rm -rf /var/lib/apt/lists/* \
         && python3.11 -m ensurepip --upgrade \
-        && (python3.11 -m pip install --break-system-packages scons || python3.11 -m pip install scons); \
+        && (python3.11 -m pip install --break-system-packages scons zstandard || python3.11 -m pip install scons zstandard); \
     fi \
     && rm -rf /tmp/deps
 
